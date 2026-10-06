@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seat & Slot Booking System</title>
+  <link rel="stylesheet" href="booking.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- PAGE 1: BOOKING FORM -->
+    <div id="page-1" class="page-view active">
+      
+      <div class="header">
+        <h1>Seat & Slot Booking System</h1>
+        <p>Select your time slot, reserve seats, order snacks, and view live totals.</p>
+      </div>
+
+      <!-- Movie Details & Trailer Banner -->
+      <div class="section-card movie-banner-card">
+        <div class="movie-header">
+          <div class="movie-info">
+            <span class="genre-badge">Sci-Fi / Action</span>
+            <h2>Interstellar: Special Screening</h2>
+            <p class="movie-meta">⏱ 2h 49m | ⭐ 8.7/10 | 📅 Oct 2026</p>
+            <p class="movie-desc">A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.</p>
+          </div>
+          <div class="trailer-box">
+            <iframe 
+              src="https://www.youtube.com/embed/zSWdZVtXT7E" 
+              title="Movie Trailer" 
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <form id="bookingForm" onsubmit="handleFormSubmit(event)">
+        
+        <!-- Section 01: Customer & Slot Details -->
+        <div class="section-card">
+          <div class="section-header">
+            <span class="step-num">01</span>
+            <h2>Customer & Slot Details</h2>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="fullname">Full Name *</label>
+              <input type="text" id="fullname" name="fullname" placeholder="e.g. John Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="e.g. john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="booking-date">Select Date *</label>
+              <input type="date" id="booking-date" name="date" required />
+            </div>
+            <div class="form-group">
+              <label for="time-slot">Select Time Slot *</label>
+              <select id="time-slot" name="slot" required>
+                <option value="">-- Select a Time Slot --</option>
+                <option value="10:00 AM - 01:00 PM">10:00 AM - 01:00 PM</option>
+                <option value="02:00 PM - 05:00 PM">02:00 PM - 05:00 PM</option>
+                <option value="06:00 PM - 09:00 PM">06:00 PM - 09:00 PM</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 02: 5 Seat Rows Grid with Dynamic Pricing -->
+        <div class="section-card">
+          <div class="section-header">
+            <span class="step-num">02</span>
+            <h2>Select Seats</h2>
+          </div>
+          <div class="screen-indicator">STAGE / SCREEN</div>
+          
+          <div class="seat-grid">
+            <!-- Row A (VIP Row) -->
+            <div class="row-label">
+              Row A <span class="row-tag vip">VIP ($25)</span>
+            </div>
+            <label class="seat"><input type="checkbox" name="seats" value="A1" data-price="25" onchange="calculateTotal()"><span>A1</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="A2" data-price="25" onchange="calculateTotal()"><span>A2</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="A3" data-price="25" onchange="calculateTotal()"><span>A3</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="A4" data-price="25" onchange="calculateTotal()"><span>A4</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="A5" data-price="25" onchange="calculateTotal()"><span>A5</span></label>
+
+            <!-- Row B (Most Crowded / Premium) -->
+            <div class="row-label">
+              Row B <span class="row-tag popular">Popular ($18)</span>
+            </div>
+            <label class="seat"><input type="checkbox" name="seats" value="B1" data-price="18" onchange="calculateTotal()"><span>B1</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="B2" data-price="18" onchange="calculateTotal()"><span>B2</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="B3" data-price="18" onchange="calculateTotal()"><span>B3</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="B4" data-price="18" onchange="calculateTotal()"><span>B4</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="B5" data-price="18" onchange="calculateTotal()"><span>B5</span></label>
+
+            <!-- Row C (Most Crowded / Premium) -->
+            <div class="row-label">
+              Row C <span class="row-tag popular">Popular ($18)</span>
+            </div>
+            <label class="seat"><input type="checkbox" name="seats" value="C1" data-price="18" onchange="calculateTotal()"><span>C1</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="C2" data-price="18" onchange="calculateTotal()"><span>C2</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="C3" data-price="18" onchange="calculateTotal()"><span>C3</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="C4" data-price="18" onchange="calculateTotal()"><span>C4</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="C5" data-price="18" onchange="calculateTotal()"><span>C5</span></label>
+
+            <!-- Row D (Standard) -->
+            <div class="row-label">
+              Row D <span class="row-tag std">Std ($12)</span>
+            </div>
+            <label class="seat"><input type="checkbox" name="seats" value="D1" data-price="12" onchange="calculateTotal()"><span>D1</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="D2" data-price="12" onchange="calculateTotal()"><span>D2</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="D3" data-price="12" onchange="calculateTotal()"><span>D3</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="D4" data-price="12" onchange="calculateTotal()"><span>D4</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="D5" data-price="12" onchange="calculateTotal()"><span>D5</span></label>
+
+            <!-- Row E (Standard) -->
+            <div class="row-label">
+              Row E <span class="row-tag std">Std ($12)</span>
+            </div>
+            <label class="seat"><input type="checkbox" name="seats" value="E1" data-price="12" onchange="calculateTotal()"><span>E1</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="E2" data-price="12" onchange="calculateTotal()"><span>E2</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="E3" data-price="12" onchange="calculateTotal()"><span>E3</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="E4" data-price="12" onchange="calculateTotal()"><span>E4</span></label>
+            <label class="seat"><input type="checkbox" name="seats" value="E5" data-price="12" onchange="calculateTotal()"><span>E5</span></label>
+          </div>
+        </div>
+
+        <!-- Section 03: Snacks & Refreshments -->
+        <div class="section-card">
+          <div class="section-header">
+            <span class="step-num">03</span>
+            <h2>Add Snacks & Drinks</h2>
+          </div>
+          <div class="snacks-grid">
+            <label class="snack-item">
+              <input type="checkbox" name="snacks" value="Large Popcorn" data-price="7.00" onchange="calculateTotal()">
+              <div class="snack-card">
+                <span class="snack-icon">🍿</span>
+                <span class="snack-title">Large Popcorn</span>
+                <span class="snack-price">$7.00</span>
+              </div>
+            </label>
+            <label class="snack-item">
+              <input type="checkbox" name="snacks" value="Large Soda" data-price="4.50" onchange="calculateTotal()">
+              <div class="snack-card">
+                <span class="snack-icon">🥤</span>
+                <span class="snack-title">Large Soda</span>
+                <span class="snack-price">$4.50</span>
+              </div>
+            </label>
+            <label class="snack-item">
+              <input type="checkbox" name="snacks" value="Cheese Nachos" data-price="6.00" onchange="calculateTotal()">
+              <div class="snack-card">
+                <span class="snack-icon">🧀</span>
+                <span class="snack-title">Cheese Nachos</span>
+                <span class="snack-price">$6.00</span>
+              </div>
+            </label>
+            <label class="snack-item">
+              <input type="checkbox" name="snacks" value="VIP Combo Pack" data-price="10.50" onchange="calculateTotal()">
+              <div class="snack-card">
+                <span class="snack-icon">🍿🥤</span>
+                <span class="snack-title">VIP Combo Pack</span>
+                <span class="snack-price">$10.50</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Live Dynamic Summary Box -->
+        <div class="summary-bar">
+          <div>
+            <div class="summary-label">SELECTED SEATS</div>
+            <div id="summary-seats-text" class="summary-val">None</div>
+          </div>
+          <div class="text-right">
+            <div class="summary-label">TOTAL PAYABLE</div>
+            <div id="summary-total-text" class="summary-val price-highlight">$0.00</div>
+          </div>
+        </div>
+
+        <!-- Section 04: Audience Reviews -->
+        <div class="section-card">
+          <div class="section-header">
+            <span class="step-num">04</span>
+            <h2>Audience Reviews</h2>
+          </div>
+          <div class="reviews-list">
+            <div class="review-card">
+              <div class="review-top">
+                <strong>Alex M.</strong>
+                <span class="stars">★★★★★</span>
+              </div>
+              <p>"Amazing seats and smooth booking experience! VIP seats were totally worth the price."</p>
+            </div>
+            <div class="review-card">
+              <div class="review-top">
+                <strong>Sarah K.</strong>
+                <span class="stars">★★★★☆</span>
+              </div>
+              <p>"Great layout, popcorn was fresh and fast to pick up upon arrival."</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="actions-group">
+          <button type="submit" class="btn-confirm">Confirm & Generate Ticket</button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- PAGE 2: CONFIRMATION & RECEIPT SCREEN -->
+    <div id="page-2" class="page-view">
+      <div class="success-animation">
+        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+          <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+          <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+
+      <h2>Booking Successfully Confirmed!</h2>
+      <p class="subtitle">Thank you for your reservation. Here is your official ticket summary:</p>
+
+      <!-- Detailed Receipt Card -->
+      <div class="receipt-box">
+        <div class="receipt-row"><span>Customer Name:</span> <strong id="rec-name">-</strong></div>
+        <div class="receipt-row"><span>Email:</span> <strong id="rec-email">-</strong></div>
+        <div class="receipt-row"><span>Slot:</span> <strong id="rec-slot">-</strong></div>
+        <div class="receipt-row"><span>Seats Reserved:</span> <strong id="rec-seats">-</strong></div>
+        <div class="receipt-row"><span>Snacks Ordered:</span> <strong id="rec-snacks">-</strong></div>
+        <hr class="receipt-divider" />
+        <div class="receipt-row total-row"><span>Total Amount Paid:</span> <strong id="rec-total">$0.00</strong></div>
+      </div>
+
+      <button type="button" class="btn-secondary" onclick="resetForm()">Book Another Ticket</button>
+    </div>
+
+  </div>
+
+  <script>
+    function calculateTotal() {
+      let total = 0;
+      let selectedSeats = [];
+
+      // Add checked seats cost
+      document.querySelectorAll('input[name="seats"]:checked').forEach(seat => {
+        total += parseFloat(seat.getAttribute('data-price'));
+        selectedSeats.push(seat.value);
+      });
+
+      // Add checked snacks cost
+      document.querySelectorAll('input[name="snacks"]:checked').forEach(snack => {
+        total += parseFloat(snack.getAttribute('data-price'));
+      });
+
+      // Update Live Display
+      document.getElementById('summary-seats-text').innerText = selectedSeats.length > 0 ? selectedSeats.join(', ') : 'None';
+      document.getElementById('summary-total-text').innerText = `$${total.toFixed(2)}`;
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      // Retrieve values from form
+      const name = document.getElementById('fullname').value;
+      const email = document.getElementById('email').value;
+      const date = document.getElementById('booking-date').value;
+      const slot = document.getElementById('time-slot').value;
+
+      let seats = [];
+      document.querySelectorAll('input[name="seats"]:checked').forEach(s => seats.push(s.value));
+
+      let snacks = [];
+      document.querySelectorAll('input[name="snacks"]:checked').forEach(sn => snacks.push(sn.value));
+
+      const totalText = document.getElementById('summary-total-text').innerText;
+
+      // Populate Page 2 Receipt
+      document.getElementById('rec-name').innerText = name;
+      document.getElementById('rec-email').innerText = email;
+      document.getElementById('rec-slot').innerText = `${date} (${slot})`;
+      document.getElementById('rec-seats').innerText = seats.length > 0 ? seats.join(', ') : 'None';
+      document.getElementById('rec-snacks').innerText = snacks.length > 0 ? snacks.join(', ') : 'None';
+      document.getElementById('rec-total').innerText = totalText;
+
+      // Switch Page View
+      document.getElementById('page-1').classList.remove('active');
+      document.getElementById('page-2').classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function resetForm() {
+      document.getElementById('bookingForm').reset();
+      calculateTotal();
+      document.getElementById('page-2').classList.remove('active');
+      document.getElementById('page-1').classList.add('active');
+      window.scrollTo(0, 0);
+    }
+  </script>
+
+</body>
+</html>
