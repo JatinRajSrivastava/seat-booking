@@ -1,97 +1,64 @@
-document.addEventListener("DOMContentLoaded", () => {
-  // DOM = the browser's live copy of your page. This event fires when it's ready,
-  // so getElementById can actually find the elements.
-  const bookingForm = document.getElementById("bookingForm");
-  const pageBooking = document.getElementById("page-booking");
-  const pageConfirmation = document.getElementById("page-confirmation");
-  const backBtn = document.getElementById("backToBookingBtn");
-  // const = these names can't be pointed at something else.
-  // We use them to find and edit page elements by their id.
+function calculateTotal() {
+  let total = 0;
+  let selectedSeats = [];
 
-  
-  const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+  // Add checked seats cost
+  document.querySelectorAll('input[name="seats"]:checked').forEach(seat => {
+    total += parseFloat(seat.getAttribute('data-price'));
+    selectedSeats.push(seat.value);
+  });
 
-  // CHANGED (new): one helper instead of repeating the same 4 lines twice.
-  function showPage(show, hide) {
-    hide.classList.remove("active-page");
-    hide.classList.add("hidden-page");
-    show.classList.remove("hidden-page");
-    show.classList.add("active-page");
+  // Add checked snacks cost
+  document.querySelectorAll('input[name="snacks"]:checked').forEach(snack => {
+    total += parseFloat(snack.getAttribute('data-price'));
+  });
+
+  // Update Live Display
+  document.getElementById('summary-seats-text').innerText = selectedSeats.length > 0 ? selectedSeats.join(', ') : 'None';
+  document.getElementById('summary-total-text').innerText = `$${total.toFixed(2)}`;
+}
+
+function handleFormSubmit(event) {
+  event.preventDefault();
+
+  // Retrieve values from form
+  const name = document.getElementById('fullname').value;
+  const email = document.getElementById('email').value;
+  const date = document.getElementById('booking-date').value;
+  const slot = document.getElementById('time-slot').value;
+
+  let seats = [];
+  document.querySelectorAll('input[name="seats"]:checked').forEach(s => seats.push(s.value));
+
+  // A booking needs at least one seat
+  if (seats.length === 0) {
+    alert('Please select at least one seat.');
+    return;
   }
 
- 
-  function escapeHTML(text) {
-    const div = document.createElement("div");
-    div.textContent = text;
-    return div.innerHTML;
-  }
+  let snacks = [];
+  document.querySelectorAll('input[name="snacks"]:checked').forEach(sn => snacks.push(sn.value));
 
-  if (bookingForm) {
-    bookingForm.addEventListener("submit", (e) => {
-      e.preventDefault(); // stops the browser's default reload of the page on submit
+  const totalText = document.getElementById('summary-total-text').innerText;
 
-      const selectedSeats = document.querySelectorAll('input[name="seats"]:checked');
-      if (selectedSeats.length === 0) {
-        alert("Please select at least one seat before confirming your booking.");
-        return; // stop the function here, nothing below runs
-      }
+  // Populate Page 2 Receipt
+  document.getElementById('rec-name').innerText = name;
+  document.getElementById('rec-email').innerText = email;
+  document.getElementById('rec-slot').innerText = `${date} (${slot})`;
+  document.getElementById('rec-seats').innerText = seats.join(', ');
+  document.getElementById('rec-snacks').innerText = snacks.length > 0 ? snacks.join(', ') : 'None';
+  document.getElementById('rec-total').innerText = totalText;
 
-      const name = document.getElementById("fullname").value;
-      const email = document.getElementById("email").value;
-      const date = document.getElementById("booking-date").value;
-      const slot = document.getElementById("time-slot").value;
+  // Switch Page View
+  document.getElementById('page-1').classList.remove('active');
+  document.getElementById('page-2').classList.add('active');
+  window.scrollTo(0, 0);
+}
 
-      
-      const price = document.getElementById("totalPrice").innerText;
-
-      
-      const seatValues = Array.from(selectedSeats).map(s => s.value); // e.g. ["A1", "A2"]
-      const seats = seatValues.join(", "); // one string: "A1, A2"
-
-      
-      for (const seat of seatValues) {
-        // .some() = true if at least one saved booking matches all three things
-        const alreadyBooked = bookings.some(
-          b => b.date === date && b.slot === slot && b.seat === seat
-        );
-        if (alreadyBooked) {
-          alert(`Seat ${seat} is already booked for that date and slot.`);
-          return; // stop here, nothing gets saved or confirmed
-        }
-      }
-
-      
-      seatValues.forEach(seat => {
-        bookings.push({ date: date, slot: slot, seat: seat });
-      });
-      localStorage.setItem("bookings", JSON.stringify(bookings));
-
-      const receiptContainer = document.getElementById("ticketReceiptContent");
-      if (receiptContainer) {
-        
-        receiptContainer.innerHTML = `
-          <div class="receipt-row"><span>Name:</span> <strong>${escapeHTML(name)}</strong></div>
-          <div class="receipt-row"><span>Email:</span> <strong>${escapeHTML(email)}</strong></div>
-          <div class="receipt-row"><span>Date & Slot:</span> <strong>${date} (${slot})</strong></div>
-          <div class="receipt-row"><span>Seats:</span> <strong>${seats}</strong></div>
-          <hr style="margin: 10px 0; border: 0; border-top: 1px dashed #ccc;">
-          <div class="receipt-row"><span>Total Paid:</span> <strong style="color: #22c55e;">${price}</strong></div>
-        `;
-      }
-
-      
-      showPage(pageConfirmation, pageBooking);
-    });
-  }
-
-  if (backBtn) {
-    backBtn.addEventListener("click", () => {
-      bookingForm.reset();
-      document.getElementById("selectedCount").innerText = "None";
-      document.getElementById("totalPrice").innerText = "$0.00";
-
-     
-      showPage(pageBooking, pageConfirmation);
-    });
-  }
-});
+function resetForm() {
+  document.getElementById('bookingForm').reset();
+  calculateTotal();
+  document.getElementById('page-2').classList.remove('active');
+  document.getElementById('page-1').classList.add('active');
+  window.scrollTo(0, 0);
+}
